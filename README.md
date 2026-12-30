@@ -38,6 +38,14 @@ Of 1,344 test hours, 103 were marked non-operating. They accounted for 25.6% of 
 
 ![SHAP feature contributions for one-hour LightGBM forecasts](v2_full/lightgbm_shap.png)
 
+## Conclusion
+
+**The forecasts added the most value one hour ahead.** Compared with the stronger of the two simple baselines at each horizon, the models selected during validation reduced mean absolute error by **65.4% at 1 hour**, **39.0% at 6 hours** and **17.5% at 24 hours**. For operators, these results suggest using hourly updates to revise citywide demand estimates as the day unfolds.
+
+Random Forest recorded the lowest test error at all three horizons, although the RNN led validation at 1 and 6 hours. That change in ranking makes Random Forest a strong candidate to test alongside the RNN on a fresh season of data.
+
+For day-ahead planning, the first improvement to test is whether advance notice of planned closures reduces forecast error. Only include schedules available when the forecast is issued, and report errors separately for operating hours and unexpected shutdowns.
+
 ## Reproduce
 
 Use Python 3.12. From the extracted folder in PowerShell, with the project virtual environment active, run the following. Skip installation if already configured.
