@@ -1,10 +1,14 @@
-# Seoul Bike Rental Demand Forecasting
+# Seoul Bike Rental Demand Forecasting System
 
-[Executed notebook](Seoul_Bike_V2.ipynb) · [Metrics](v2_full/benchmark.csv) · [Service audit](service_audit.csv)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![LightGBM](https://img.shields.io/badge/LightGBM-258771?style=for-the-badge) ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-2563EB?style=for-the-badge) ![Jupyter](https://img.shields.io/badge/Jupyter-F37726?style=for-the-badge&logo=jupyter&logoColor=white) ![Explainable AI](https://img.shields.io/badge/Explainable%20AI-7C3AED?style=for-the-badge)
 
-How well can operators anticipate hourly citywide rentals at three planning horizons? I compared 12 forecasting methods on 1,344 common hourly targets per horizon. Random Forest recorded the lowest test MAE at all three leads. The validation procedure selected RNN for the shorter leads.
+How many bikes will people rent in Seoul 1, 6 or 24 hours from now? This study compares 12 forecasting methods using hourly rental records, weather observations and calendar features. It combines time series validation, PyTorch neural networks and SHAP analysis.
 
-![Model comparison](comparison.png)
+---
+
+## Key Results
+
+**Random Forest had the lowest test MAE at all three horizons.** Validation favored the RNN for 1 and 6 hours ahead and Random Forest for 24 hours ahead. Each comparison covers the same 1,344 hourly targets, with errors measured in rentals per hour.
 
 |Lead|Validation choice|Test MAE of choice|Lowest test MAE (Random Forest)|Stronger naive baseline MAE|
 |---|---|---:|---:|---:|
@@ -13,6 +17,10 @@ How well can operators anticipate hourly citywide rentals at three planning hori
 |24 h|Random Forest|248.55|248.55|301.37|
 
 At six hours, yesterday’s same-hour count is a stronger reference than the latest observation (589.12 MAE). Against the stronger reference, the selected RNN reduced MAE by 39.0%. At 24 hours both rules use the same observation.
+
+![Test MAE by model and forecast horizon](comparison.png)
+
+[Executed notebook](Seoul_Bike_V2.ipynb) · [Metrics](v2_full/benchmark.csv) · [Service audit](service_audit.csv)
 
 ## Why service status matters
 
@@ -27,6 +35,8 @@ Of 1,344 test hours, 103 were marked non-operating. They accounted for 25.6% of 
 - Two naive references, six regression or tree methods and four PyTorch networks. Neural predictions average three seeds. Only LightGBM receives Optuna tuning. Different tuning budgets limit comparisons between model families.
 - SHAP explains the one-hour LightGBM comparator. The latest observed count (history_0) dominates its plot. Correlated inputs complicate attribution.
 - V1 used this same autumn holdout. Treat these results as historical comparisons. They cannot establish year-round performance, station availability or unmet demand.
+
+![SHAP feature contributions for one-hour LightGBM forecasts](v2_full/lightgbm_shap.png)
 
 ## Reproduce
 
